@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Delete Location - WMS{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4 text-brand-800">Delete Location</h1>
+<form method="post" class="bg-white p-4 rounded shadow border border-brand-100">
+  {% csrf_token %}
+  <p>Are you sure you want to delete {{ object }}?</p>
+  <button class="mt-2 px-3 py-2 bg-red-600 hover:bg-red-700 transition text-white rounded" type="submit">Confirm</button>
+  <a href="/locations/" class="ml-2 px-3 py-2 bg-gray-200 hover:bg-gray-300 transition rounded">Cancel</a>
+</form>
+{% endblock %}

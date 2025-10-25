@@ -1,0 +1,17 @@
+[Unit]
+Description=WMS Gunicorn Service
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/wms/app
+EnvironmentFile=/opt/wms/app/.env
+ExecStart=/opt/wms/venv/bin/gunicorn wms_project.wsgi:application --bind 0.0.0.0:8080 --workers 3 --timeout 30
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

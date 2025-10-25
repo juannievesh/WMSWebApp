@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - WMS{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4 text-brand-800">Dashboard</h1>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div class="bg-white p-4 rounded shadow border border-brand-100">
+    <div class="text-brand-700">Items</div>
+    <div class="text-3xl font-bold text-brand-800">{% with count=0 %}{% firstof items_count count %}{% endwith %}</div>
+  </div>
+  <div class="bg-white p-4 rounded shadow border border-brand-100">
+    <div class="text-brand-700">Total Inventory (on hand)</div>
+    <div class="text-3xl font-bold text-brand-800">{% with sum=0 %}{% firstof inventory_total sum %}{% endwith %}</div>
+  </div>
+  <div class="bg-white p-4 rounded shadow border border-brand-100">
+    <div class="text-brand-700">Open Orders</div>
+    <div class="text-3xl font-bold text-brand-800">{% with count=0 %}{% firstof orders_open count %}{% endwith %}</div>
+  </div>
+</div>
+<p class="mt-6 text-gray-600">Use the navbar to navigate the CRUD screens.</p>
+{% endblock %}

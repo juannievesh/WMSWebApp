@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Warehouses - WMS{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-4">
+  <h1 class="text-2xl font-semibold text-brand-800">Warehouses</h1>
+  <a class="px-3 py-2 bg-brand-600 hover:bg-brand-700 transition text-white rounded" href="/warehouses/new/">New</a>
+  </div>
+<div class="bg-white rounded shadow overflow-hidden border border-brand-100">
+  <table class="min-w-full">
+    <thead class="bg-gray-50"><tr>
+      <th class="px-4 py-2 text-left">Code</th>
+      <th class="px-4 py-2 text-left">Name</th>
+      <th class="px-4 py-2"></th>
+    </tr></thead>
+    <tbody>
+      {% for w in object_list %}
+      <tr class="border-t hover:bg-brand-50/50">
+        <td class="px-4 py-2">{{ w.code }}</td>
+        <td class="px-4 py-2">{{ w.name }}</td>
+        <td class="px-4 py-2 text-right">
+          <a class="text-brand-600 hover:underline" href="/warehouses/{{w.id}}/edit/">Edit</a>
+          <a class="text-red-600 hover:underline ml-3" href="/warehouses/{{w.id}}/delete/">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td class="px-4 py-4" colspan="3">No warehouses yet</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

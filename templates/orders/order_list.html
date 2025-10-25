@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Orders - WMS{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-4">
+  <h1 class="text-2xl font-semibold text-brand-800">Orders</h1>
+  <a class="px-3 py-2 bg-brand-600 hover:bg-brand-700 transition text-white rounded" href="/orders/new/">New</a>
+  </div>
+<div class="bg-white rounded shadow overflow-hidden">
+  <table class="min-w-full">
+    <thead class="bg-gray-50"><tr>
+      <th class="px-4 py-2 text-left">Number</th>
+      <th class="px-4 py-2 text-left">Type</th>
+      <th class="px-4 py-2 text-left">Status</th>
+      <th class="px-4 py-2 text-left">Warehouse</th>
+      <th class="px-4 py-2 text-left">Created</th>
+      <th class="px-4 py-2"></th>
+    </tr></thead>
+    <tbody>
+      {% for o in object_list %}
+      <tr class="border-t hover:bg-brand-50/50">
+        <td class="px-4 py-2">{{ o.number }}</td>
+        <td class="px-4 py-2">{{ o.type }}</td>
+        <td class="px-4 py-2">{{ o.status }}</td>
+        <td class="px-4 py-2">{{ o.warehouse.code }}</td>
+        <td class="px-4 py-2">{{ o.created_at }}</td>
+        <td class="px-4 py-2 text-right">
+          <a class="text-blue-600" href="/orders/{{o.id}}/edit/">Edit</a>
+          <a class="text-red-600 ml-3" href="/orders/{{o.id}}/delete/">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td class="px-4 py-4" colspan="6">No orders yet</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

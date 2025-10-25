@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}WMS{% endblock %}</title>
+  <script>
+    tailwind = undefined;
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f2f7fa',
+              100: '#e6eff4',
+              200: '#c4d9e6',
+              300: '#9cbcd1',
+              400: '#6f9fbe',
+              500: '#3d7ea5',
+              600: '#0b3d56',
+              700: '#093247',
+              800: '#072839',
+              900: '#051f2d',
+            },
+            accent: '#2a9bb6'
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body class="bg-brand-50 text-gray-900">
+  <nav class="bg-white text-brand-800 border-b border-brand-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <div class="flex items-center space-x-6">
+          <a href="/" class="flex items-center space-x-2">
+            <img src="{% static 'img/image.png' %}" alt="Provesi" class="h-7 w-auto drop-shadow" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('sr-only')" />
+            <span class="sr-only text-xl font-semibold tracking-tight">Provesi WMS</span>
+          </a>
+          <a href="/warehouses/" class="hover:text-brand-600 transition-colors">Warehouses</a>
+          <a href="/locations/" class="hover:text-brand-600 transition-colors">Locations</a>
+          <a href="/items/" class="hover:text-brand-600 transition-colors">Items</a>
+          <a href="/inventory/" class="hover:text-brand-600 transition-colors">Inventory</a>
+          <a href="/orders/" class="hover:text-brand-600 transition-colors">Orders</a>
+          <a href="/api/docs/" class="hover:text-brand-600 transition-colors">API Docs</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main class="max-w-7xl mx-auto p-6">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="max-w-7xl mx-auto p-6 text-sm text-brand-600">
+    © {{ now|date:'Y' }} Provesi
+  </footer>
+</body>
+</html>

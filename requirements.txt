@@ -1,0 +1,19 @@
+django==4.2.15
+djangorestframework==3.14.0
+django-filter==23.5
+drf-spectacular==0.27.2
+# PostgreSQL client drivers: use psycopg2 on Linux/macOS, psycopg3 binary on Windows
+psycopg2-binary==2.9.9; platform_system != "Windows"
+psycopg[binary]==3.2.11; platform_system == "Windows"
+gunicorn==21.2.0
+whitenoise==6.6.0
+django-environ==0.11.2
+python-dotenv==1.0.1
+
+# Dev / Test
+pytest==8.3.2
+pytest-django==4.8.0
+factory_boy==3.3.0
+black==24.8.0
+isort==5.13.2
+flake8==7.1.1

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Order - WMS{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4 text-brand-800">Order</h1>
+<form method="post" class="bg-white p-4 rounded shadow border border-brand-100">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="mt-2 px-3 py-2 bg-brand-600 hover:bg-brand-700 transition text-white rounded" type="submit">Save</button>
+</form>
+{% endblock %}

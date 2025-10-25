@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: wms
+      POSTGRES_USER: wms
+      POSTGRES_PASSWORD: changeme
+    ports:
+      - "5432:5432"
+  web:
+    build: ..
+    environment:
+      SECRET_KEY: dev
+      DEBUG: "true"
+      DB_NAME: wms
+      DB_USER: wms
+      DB_PASSWORD: changeme
+      DB_HOST: db
+      DB_PORT: 5432
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+

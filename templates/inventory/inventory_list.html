@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Inventory - WMS{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4 text-brand-800">Inventory</h1>
+<div class="bg-white rounded shadow overflow-hidden border border-brand-100">
+  <table class="min-w-full">
+    <thead class="bg-gray-50"><tr>
+      <th class="px-4 py-2 text-left">Item</th>
+      <th class="px-4 py-2 text-left">Location</th>
+      <th class="px-4 py-2 text-left">On Hand</th>
+      <th class="px-4 py-2 text-left">Allocated</th>
+      <th class="px-4 py-2 text-left">Available</th>
+    </tr></thead>
+    <tbody>
+      {% for inv in object_list %}
+      <tr class="border-t">
+        <td class="px-4 py-2">{{ inv.item.sku }}</td>
+        <td class="px-4 py-2">{{ inv.location }}</td>
+        <td class="px-4 py-2">{{ inv.on_hand }}</td>
+        <td class="px-4 py-2">{{ inv.allocated }}</td>
+        <td class="px-4 py-2">{{ inv.available }}</td>
+      </tr>
+      {% empty %}
+      <tr><td class="px-4 py-4" colspan="5">No inventory yet</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
