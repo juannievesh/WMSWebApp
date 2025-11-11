@@ -15,32 +15,7 @@ Structure
 - `wms_project/` project settings and URLs
 - Apps: `accounts/`, `warehouse/`, `inventory/`, `orders/`
 - `templates/`, `static/`, `tests/`, `loadtest/`
-
-Quick Start (Local)
-1) Create virtualenv and install
-   - Windows (CMD):
-     - python -m venv .venv
-     - .venv\\Scripts\\activate
-     - pip install -r requirements.txt
-   - Windows (PowerShell):
-     - python -m venv .venv
-     - .venv\\Scripts\\Activate.ps1
-     - pip install -r requirements.txt
-   - macOS/Linux:
-     - python3 -m venv .venv
-     - source .venv/bin/activate
-     - pip install -r requirements.txt
-2) Configure environment
-   - Windows (CMD): copy .env.example .env
-   - PowerShell: Copy-Item .env.example .env
-   - macOS/Linux: cp .env.example .env
-   - Para desarrollo local, deja `DB_NAME` vacío en `.env` para usar SQLite.
-3) Migrate and seed
-   - make migrate
-   - make seed
-4) Run
-   - make run
-Open: http://localhost:8080 and http://localhost:8080/api/docs/
+- Experimentos: `experiments/`
 
 EC2 Deployment
 1) SSH into your instance and clone
@@ -68,6 +43,9 @@ Health/Observability
 Makefile
 - make migrate, make superuser, make collectstatic, make seed, make test
 - make start|restart|status (systemd)
+
+Experimentos
+- ASR2 Confidencialidad (spoofing a RDS): ver `experiments/asr2-confidencialidad/README.md`
 
 Seed Data
 - python manage.py seed_demo
